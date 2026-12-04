@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# APEX INSIDER
+
+**Beyond the Grid. Inside the Race.**
+
+An independent Formula 1 editorial blog for fans who want to understand the sport beyond the finishing order. The site is built with Astro as a static website; it needs no database, account system, or server adapter.
+
+## Published content
+
+- [Understanding Formula 1: How the Championship Actually Works](/articles/championship/)
+- [Why Tire Strategy Can Make or Break a Grand Prix](/articles/tyre-strategy/)
+- [What Separates a Good Formula 1 Driver from a Great One?](/articles/driver-craft/)
+
+Article facts are linked to FIA and Formula 1 references at the end of each article. The supporting SVG diagrams are original APEX INSIDER illustrations.
+
+## Run locally
+
+Install Node.js at the version required in `package.json` (currently `>=22.23.4`), then from this folder run:
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open the local address printed by Astro. The repository instructions request `astro dev --background` when starting the server; manage it with `astro dev status`, `astro dev logs`, and `astro dev stop`.
 
-## 🚀 Project Structure
+To make and inspect a production build:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Astro writes the finished static site to `dist/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Publish with Netlify
 
-Any static assets, like images, can be placed in the `public/` directory.
+1. Push this project to a GitHub repository.
+2. Sign in to Netlify and choose **Add a new site → Import an existing project**. Connect GitHub and select this repository.
+3. Confirm the build command is `npm run build` and the publish directory is `dist`, then deploy.
+4. Open the generated `*.netlify.app` URL and check the homepage, each article, image/diagram loading, and mobile navigation. A public URL exists only after Netlify reports a successful deploy.
 
-## 🧞 Commands
+The project is a static Astro site, so no Netlify adapter is needed. See the [Astro Netlify deployment guide](https://docs.astro.build/en/guides/deploy/netlify/).
 
-All commands are run from the root of the project, from a terminal:
+## Short presentation outline
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. **Introduction:** “APEX INSIDER — Beyond the Grid. Inside the Race.” is an independent Formula 1 explainer blog.
+2. **Purpose and audience:** It helps Formula 1 fans, casual viewers and students understand the systems and choices behind race results.
+3. **Content highlights:** Show the championship guide, the tyre-strategy explainer and the driver-craft article.
+4. **Writing and design:** Explain how headings, short sections, definitions, sources and original diagrams make technical topics easier to follow. Point to the dark editorial palette, red accents and responsive layouts.
+5. **Reflection:** Share what you learned about turning specialist information into clear explanations and how research, organization and visual choices support a reader.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Keep the talk brief, show the published site, and use the outline as speaking prompts rather than reading the articles aloud.

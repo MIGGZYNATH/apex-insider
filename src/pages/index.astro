@@ -1,16 +1,22 @@
 ---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const stories = [
+  { n:'01', category:'The beginner’s guide', title:'Understanding Formula 1: How the Championship Actually Works', excerpt:'From practice and qualifying to two championships, learn how a Grand Prix weekend fits together.', href:'/articles/championship/', visual:'/visuals/championship.svg', alt:'Original diagram showing practice, qualifying, race and championship points.' },
+  { n:'02', category:'Race strategy', title:'Why Tire Strategy Can Make or Break a Grand Prix', excerpt:'Understand compounds, degradation, pit windows, and the race-long trade-offs behind a stop.', href:'/articles/tyre-strategy/', visual:'/visuals/tyres.svg', alt:'Original illustration comparing soft, medium and hard racing tyres.' },
+  { n:'03', category:'Driver craft', title:'What Separates a Good Formula 1 Driver from a Great One?', excerpt:'Speed matters, but consistency, racecraft and communication turn pace into performance.', href:'/articles/driver-craft/', visual:'/visuals/driver.svg', alt:'Original illustration of the skills that combine to make a complete racing driver.' },
+];
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout title="APEX INSIDER — Beyond the Grid. Inside the Race." description="Independent Formula 1 explainers that help fans understand the sport beyond the results.">
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy"><p class="eyebrow"><span></span> Independent Formula 1 editorial</p><h1>Beyond the grid.<br /><em>Inside the race.</em></h1><p class="hero-intro">Clear, considered guides to the people, decisions and technology behind Formula 1.</p><a class="primary-button" href="#latest">Explore the guides <span>→</span></a></div>
+      <div class="hero-art" role="img" aria-label="Original abstract circuit illustration in red and white"><div class="art-glow"></div><div class="circuit circuit-one"></div><div class="circuit circuit-two"></div><div class="lap-number">F1<span> / EXPLAINED</span></div><div class="art-caption">LOOK BEYOND<br /><strong>THE RESULT</strong></div></div>
+    </section>
+    <section class="signal-bar" aria-label="About this publication"><div class="shell signal-inner"><span class="signal-label">The mission</span><span>Make the complex clear</span><span class="dot"></span><span>Built for curious fans</span><span class="signal-status">Independent student publication</span></div></section>
+    <section class="shell latest-section" id="latest">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> Start here</p><h2>Three ways into <em>Formula 1.</em></h2></div><p class="section-note">Original explainers for new viewers and longtime fans alike.</p></div>
+      <div class="story-grid story-grid-full">{stories.map((story) => <article class="story-card story-card-full"><a class="story-visual" href={story.href}><img src={story.visual} alt={story.alt} /><span class="visual-index">{story.n}</span></a><div class="story-content"><div class="card-top"><span class="card-accent"></span><span>{story.category}</span></div><h3><a href={story.href}>{story.title}</a></h3><p>{story.excerpt}</p><footer><span>APEX INSIDER · Explainer</span><a href={story.href} aria-label={`Read ${story.title}`}>Read article <span aria-hidden="true">↗</span></a></footer></div></article>)}</div>
+    </section>
+    <section class="manifesto" id="about"><div class="shell manifesto-inner"><p class="eyebrow"><span></span> Our point of view</p><h2>Beyond the <em>headline.</em><br />Into the <strong>why.</strong></h2><p>APEX INSIDER is an independent Formula 1 editorial blog for readers who want more than a finishing order. We explain how the sport works, why strategy matters and what skills drivers bring to the cockpit.</p></div></section>
+  </main>
+</SiteLayout>

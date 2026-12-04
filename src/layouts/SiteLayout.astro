@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+const { title = 'APEX INSIDER — Beyond the Grid. Inside the Race.', description = 'Independent Formula 1 explainers and analysis for curious race fans.', active = '' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111214" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="APEX INSIDER home"><span class="brand-mark">AI</span><span>APEX <b>INSIDER</b></span></a>
+      <nav aria-label="Main navigation"><a class:list={[{ current: active === 'latest' }]} href="/#latest">Articles</a><a href="/#about">About</a></nav>
+      <a class="subscribe" href="/#latest">Explore the guides <span>↗</span></a>
+    </header>
+    <slot />
+    <footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="/" aria-label="APEX INSIDER home"><span>APEX <b>INSIDER</b></span></a><p>Beyond the Grid. Inside the Race.</p></div><div class="footer-note"><span>Independent F1 editorial</span><span>&copy; 2026 APEX INSIDER</span></div></div></footer>
+  </body>
+</html>
